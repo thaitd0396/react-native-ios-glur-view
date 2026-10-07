@@ -62,6 +62,12 @@ const styles = StyleSheet.create({
 });
 ```
 
+## Layout
+
+The Glur image and blur fill the component bounds, including safe-area regions.
+Apply safe-area padding to foreground content separately. After upgrading to
+0.3.1, rebuild the iOS app to apply the native layout fix.
+
 ## Props
 
 - **tintOpacity**: number (0..1, default 1)

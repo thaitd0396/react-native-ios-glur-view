@@ -62,6 +62,9 @@ public class GlurHostingView: UIView {
             hc.rootView = view
         } else {
             let hc = UIHostingController(rootView: view)
+            if #available(iOS 16.4, *) {
+                hc.safeAreaRegions = []
+            }
             hc.view.backgroundColor = .clear
             addSubview(hc.view)
             hostingController = hc
@@ -130,17 +133,21 @@ struct GlurWrapper: View {
     }
 
     var body: some View {
-        contentImage
-            .clipped()
-            .glur(
-                radius: radius,
-                offset: offset,
-                interpolation: interpolation,
-                direction: direction,
-                noise: noise,
-                drawingGroup: drawingGroup
-            )
-            .accessibilityHidden(true)
+        GeometryReader { geometry in
+            contentImage
+                .frame(width: geometry.size.width, height: geometry.size.height)
+                .clipped()
+                .glur(
+                    radius: radius,
+                    offset: offset,
+                    interpolation: interpolation,
+                    direction: direction,
+                    noise: noise,
+                    drawingGroup: drawingGroup
+                )
+        }
+        .ignoresSafeArea()
+        .accessibilityHidden(true)
     }
 }
 
