@@ -1,6 +1,6 @@
 {
   "name": "react-native-ios-glur-view",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "glur view for react native",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
@@ -19,6 +19,7 @@
     "ios",
     "cpp",
     "*.podspec",
+    "Package.swift",
     "react-native.config.js",
     "!ios/build",
     "!android/build",
@@ -169,5 +170,8 @@
     "license": "MIT",
     "languages": "kotlin-objc",
     "version": "0.54.8"
+  },
+  "swiftpmConfig": {
+    "name": "IosGlurView"
   }
 }

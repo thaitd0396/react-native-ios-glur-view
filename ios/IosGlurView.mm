@@ -5,7 +5,11 @@
 #import <react/renderer/components/IosGlurViewSpec/Props.h>
 #import <react/renderer/components/IosGlurViewSpec/RCTComponentViewHelpers.h>
 
+#if __has_include(<React/RCTFabricComponentsPlugins.h>)
+#import <React/RCTFabricComponentsPlugins.h>
+#else
 #import "RCTFabricComponentsPlugins.h"
+#endif
 
 @class GlurHostingView;
 

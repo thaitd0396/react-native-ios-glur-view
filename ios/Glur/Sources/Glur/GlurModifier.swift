@@ -24,7 +24,11 @@ internal struct GlurModifier: ViewModifier {
         direction.evaluate(with: layoutDirection)
     }
     
+    #if SWIFT_PACKAGE
+    let library = ShaderLibrary.bundle(.module)
+    #else
     let library = ShaderLibrary.bundle(.main)
+    #endif
     
     var blurX: Shader {
         var shader = library.blurX(.float(radius),

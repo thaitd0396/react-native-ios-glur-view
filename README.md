@@ -1,6 +1,8 @@
 # react-native-ios-glur-view
 
-# IMPORTANT! -> COPY FILES IN `ios/Glur/Sources/Glur/Resources/*` TO MAIN PROJECT.
+# IMPORTANT! -> WITH COCOAPODS, COPY FILES IN `ios/Glur/Sources/Glur/Resources/*` TO MAIN PROJECT.
+
+With Swift Package Manager the shaders ship inside the package, so there is nothing to copy.
 
 Progressive iOS blur (SwiftUI Glur) + system blur view for React Native (Fabric).
 
@@ -19,6 +21,8 @@ yarn add react-native-ios-glur-view
 ```sh
 cd ios && pod install
 ```
+
+   With Swift Package Manager, skip this step. React Native links the package through its own `Package.swift` (tested with React Native 0.89.1).
 
 2. Rebuild the iOS app. This library is a Fabric component and relies on codegen.
 
